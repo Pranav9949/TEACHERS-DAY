@@ -18,7 +18,25 @@
   --neon-green:#39FF14;
   --magenta:#FF00FF;
   --gradient: linear-gradient(135deg, var(--purple), var(--cyan), var(--pink), var(--blue));
+  
+  /* Additional colors for invitation */
+  --card-bg: #FFF8E7;
+  --maroon: #800000;
+  --gold: var(--purple);
+  --refreshments-gradient: linear-gradient(135deg, var(--gold), var(--pink));
+  --footer-bg: linear-gradient(to right, var(--card), #FFF8E7);
   --border-gradient: linear-gradient(45deg, var(--purple), var(--cyan), var(--magenta), var(--neon-green), var(--pink), var(--blue));
+  --header-bg: linear-gradient(to right, rgba(138,43,226,0.05), rgba(255,215,0,0.05));
+
+  /* Background patterns */
+  --pattern-color: rgba(138,43,226,0.03);
+  --pattern-secondary: rgba(255,215,0,0.05);
+
+  /* Header dimensions */
+  --logo-small: 60px;
+  --logo-large: 72px;
+  --header-padding: 15px;
+  --text-gap: 3px;
 }
 
 /* Reset */
@@ -29,6 +47,91 @@ body{
   color:var(--text);
   overflow-x:hidden;
 }
+
+/* Decorative Elements Animations */
+@keyframes sparkleAnimation {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.5); opacity: 0.8; }
+}
+
+@keyframes floatAnimation {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes spinAnimation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes confettiRain {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(100px) rotate(720deg); }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--purple);
+  opacity: 0;
+  z-index: 1;
+  animation: sparkleAnimation 2s infinite;
+}
+
+.sparkle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0.2s; }
+.sparkle:nth-child(2) { left: 90%; top: 30%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { left: 20%; top: 80%; animation-delay: 0.8s; }
+.sparkle:nth-child(4) { left: 80%; top: 60%; animation-delay: 1.1s; }
+.sparkle:nth-child(5) { left: 50%; top: 40%; animation-delay: 1.4s; }
+
+.floating-book {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.3;
+  z-index: 1;
+  animation: floatAnimation 4s ease-in-out infinite;
+}
+
+.floating-book:nth-child(1) { left: 5%; top: 10%; animation-delay: 0.2s; }
+.floating-book:nth-child(2) { right: 5%; top: 20%; animation-delay: 0.7s; }
+.floating-book:nth-child(3) { left: 8%; top: 70%; animation-delay: 1.2s; }
+.floating-book:nth-child(4) { right: 8%; top: 80%; animation-delay: 1.7s; }
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--gradient);
+  opacity: 0.3;
+  z-index: 1;
+  animation: confettiRain 4s linear infinite;
+}
+
+.confetti-piece:nth-child(1) { left: 20%; animation-delay: 0s; }
+.confetti-piece:nth-child(2) { left: 40%; animation-delay: 1s; }
+.confetti-piece:nth-child(3) { left: 60%; animation-delay: 2s; }
+.confetti-piece:nth-child(4) { left: 80%; animation-delay: 3s; }
+.confetti-piece:nth-child(5) { left: 30%; animation-delay: 0.5s; }
+
+.floating-heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.3;
+  z-index: 1;
+  animation: heartbeat 2s ease-in-out infinite, floatAnimation 5s ease-in-out infinite;
+}
+
+.floating-heart:nth-child(1) { left: 15%; top: 30%; animation-delay: 0.2s, 0s; }
+.floating-heart:nth-child(2) { right: 15%; top: 40%; animation-delay: 0.7s, 0.5s; }
+.floating-heart:nth-child(3) { left: 50%; top: 20%; animation-delay: 1.2s, 1s; }
 
 /* Hero Section */
 main{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:40px;}
@@ -74,20 +177,22 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
 .tiny-note{margin-top:20px;font-size:0.95rem;color:var(--muted);}
 .cta-row{margin-top:20px;}
 .btn{
-  padding:14px 28px;
-  border-radius:16px;
-  border:none;
-  font-weight:700;
-  cursor:pointer;
-  background: linear-gradient(45deg, #6a11cb, #2575fc);
-  color:#fff;
-  box-shadow:0 6px 20px rgba(106, 17, 203, 0.4);
-  transition:0.3s;
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(45deg, var(--purple), var(--pink));
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(138,43,226,0.3);
+  transition: 0.3s;
   position: relative;
   overflow: hidden;
-  z-index: 1;
+  z-index: 5;
   text-transform: uppercase;
   letter-spacing: 1px;
+  margin: 20px auto;
+  min-width: 150px;
 }
 
 .btn::before {
@@ -133,18 +238,628 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
 .controls{display:flex;justify-content:space-between;margin-top:14px;}
 
 /* Invitation Modal */
-.certificate{
-  position:relative;
-  background: #fff;
-  color:var(--text);
-  border-radius:20px;
-  padding:40px;
-  text-align:center;
-  max-width:720px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.1);
-  animation:popIn 0.5s ease-out;
-  overflow:hidden;
-  border: 1px solid rgba(0,0,0,0.08);
+.certificate {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: 25px;
+  padding: 0;
+  text-align: center;
+  max-width: 900px;
+  width: 90%;
+  min-height: 600px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border: 1px solid rgba(138,43,226,0.1);
+  animation: popIn 0.5s ease-out, borderGlow 3s ease-in-out infinite;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Decorative Background Elements */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.certificate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, var(--pattern-color) 1px, transparent 6px),
+    radial-gradient(circle at 90% 30%, var(--pattern-color) 1px, transparent 6px),
+    radial-gradient(circle at 15% 70%, var(--pattern-color) 1px, transparent 6px),
+    radial-gradient(circle at 85% 80%, var(--pattern-color) 1px, transparent 6px),
+    linear-gradient(45deg, 
+      rgba(138,43,226,0.03) 0%,
+      rgba(255,215,0,0.03) 25%,
+      rgba(138,43,226,0.03) 50%,
+      rgba(255,215,0,0.03) 75%,
+      rgba(138,43,226,0.03) 100%
+    );
+  background-size: 
+    auto auto,
+    auto auto,
+    auto auto,
+    auto auto,
+    400% 400%;
+  opacity: 0.6;
+  z-index: 0;
+  animation: gradientMove 15s ease infinite;
+}
+
+/* Sparkling Stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--purple);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.2;
+}
+
+.sparkle:nth-child(1) { top: 15%; left: 10%; animation: twinkle 3s infinite 0.2s; }
+.sparkle:nth-child(2) { top: 25%; right: 15%; animation: twinkle 3s infinite 0.7s; }
+.sparkle:nth-child(3) { top: 45%; left: 8%; animation: twinkle 3s infinite 1.2s; }
+.sparkle:nth-child(4) { top: 65%; right: 12%; animation: twinkle 3s infinite 0.4s; }
+.sparkle:nth-child(5) { top: 85%; left: 15%; animation: twinkle 3s infinite 0.9s; }
+
+/* Floating Books Animation */
+@keyframes floatBook {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(2deg); }
+  75% { transform: translateY(5px) rotate(-1deg); }
+}
+
+.floating-book {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.book-1 { top: 20%; left: 5%; animation: floatBook 8s ease-in-out infinite; }
+.book-2 { top: 70%; right: 5%; animation: floatBook 8s ease-in-out infinite 0.5s; }
+.book-3 { top: 40%; left: 8%; animation: floatBook 8s ease-in-out infinite 1s; }
+.book-4 { top: 60%; right: 8%; animation: floatBook 8s ease-in-out infinite 1.5s; }
+
+/* Floating Balloons */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  10% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloon-left {
+  top: 20%;
+  left: 5%;
+  font-size: 40px;
+  animation: float 4s ease-in-out infinite;
+  opacity: 0.1;
+  transform-origin: center;
+}
+
+.balloon-right {
+  top: 15%;
+  right: 5%;
+  font-size: 35px;
+  animation: float 4.5s ease-in-out infinite;
+  opacity: 0.1;
+  transform-origin: center;
+}
+
+/* Confetti Animation */
+@keyframes confettiFall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.12; }
+  100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confetti-line {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 3px;
+}
+
+.confetti-1 { left: 10%; animation: confettiFall 6s linear infinite; background: var(--purple); }
+.confetti-2 { left: 20%; animation: confettiFall 7s linear infinite 1s; background: var(--pink); }
+.confetti-3 { left: 80%; animation: confettiFall 5s linear infinite 2s; background: var(--cyan); }
+.confetti-4 { left: 90%; animation: confettiFall 8s linear infinite 0.5s; background: var(--gold); }
+.confetti-5 { left: 15%; animation: confettiFall 6.5s linear infinite 1.5s; background: var(--purple); }
+.confetti-6 { left: 85%; animation: confettiFall 7.5s linear infinite 0.7s; background: var(--pink); }
+
+/* Floating Hearts */
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(-15px) scale(1.1); }
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart-1 { top: 30%; left: 7%; animation: floatHeart 4s ease-in-out infinite; }
+.heart-2 { top: 50%; right: 7%; animation: floatHeart 4s ease-in-out infinite 0.5s; }
+.heart-3 { top: 70%; left: 5%; animation: floatHeart 4s ease-in-out infinite 1s; }
+
+/* Glowing Border Effect */
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(138,43,226,0.1); }
+  50% { box-shadow: 0 0 30px rgba(138,43,226,0.2); }
+}
+
+/* Celebration Icon */
+.celebration-icon {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.15;
+}
+
+.icon-1 { top: 40%; left: 5%; transform: rotate(-15deg); }
+.icon-2 { top: 60%; right: 5%; transform: rotate(15deg); }
+
+/* Main content wrapper to ensure content stays above decorations */
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Header Section */
+.college-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--header-bg);
+  border-bottom: 2px solid var(--purple);
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.header-logo {
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform 0.3s;
+  width: 60px;
+  height: 60px;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+.header-text {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.college-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(13px, 1.6vw, 16px);
+  font-weight: bold;
+  color: var(--purple);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.college-affiliation {
+  font-size: clamp(11px, 1.4vw, 13px);
+  color: var(--text);
+  margin: 0;
+  font-weight: 500;
+  opacity: 0.9;
+  line-height: 0.5;
+  white-space: normal;
+}
+
+/* Info Chips */
+.info-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 15px auto;
+  padding: 0 12px;
+  max-width: 800px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(138,43,226,0.1);
+}
+
+.chip:hover, .chip:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(138,43,226,0.15);
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.chip-icon {
+  font-size: 1.2rem;
+  margin-right: 8px;
+  color: var(--purple);
+}
+
+.chip-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Party Blast Effects */
+@keyframes sparkleRotate {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.8; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.8; }
+}
+
+@keyframes partyBlast {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 0.5; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+.sparkle-wrapper {
+  position: absolute;
+  font-size: 24px;
+  animation: sparkleRotate 2s infinite linear;
+  display: inline-block;
+  opacity: 0.8;
+  z-index: 3;
+}
+
+.sparkle-wrapper.left {
+  left: -30px;
+  transform-origin: right center;
+}
+
+.sparkle-wrapper.right {
+  right: -30px;
+  transform-origin: left center;
+}
+
+.party-blast {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, 
+    rgba(138,43,226,0.3) 0%, 
+    rgba(0,255,255,0.3) 50%, 
+    rgba(255,105,180,0.3) 100%
+  );
+  border-radius: 50%;
+  animation: partyBlast 3s infinite ease-in-out;
+  z-index: 1;
+}
+
+.party-blast.left {
+  left: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.party-blast.right {
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Refreshments Section Animations */
+@keyframes floatRefreshments {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 8px 25px rgba(138,43,226,0.4), 0 0 20px rgba(255,255,255,0.2) inset; }
+  50% { box-shadow: 0 12px 30px rgba(138,43,226,0.6), 0 0 30px rgba(255,255,255,0.3) inset; }
+  100% { box-shadow: 0 8px 25px rgba(138,43,226,0.4), 0 0 20px rgba(255,255,255,0.2) inset; }
+}
+
+/* Refreshments Badge */
+.refreshments-badge {
+  background: linear-gradient(135deg, 
+    var(--purple) 0%, 
+    var(--cyan) 25%, 
+    var(--pink) 50%,
+    var(--purple) 75%,
+    var(--cyan) 100%
+  );
+  background-size: 400% 400%;
+  animation: 
+    floatRefreshments 6s ease-in-out infinite,
+    gradientShift 15s ease infinite,
+    glowPulse 4s ease-in-out infinite;
+  color: white;
+  padding: 25px 40px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+  width: 90%;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.refreshments-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+  transform: rotate(0deg);
+  transition: transform 0.5s ease;
+  z-index: 1;
+}
+
+.refreshments-badge:hover::before {
+  transform: rotate(180deg);
+}
+
+.refreshments-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 30px rgba(138,43,226,0.5),
+    0 0 20px rgba(255,255,255,0.3) inset;
+}
+
+.badge-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge-icon {
+  font-size: 1.5rem;
+  margin-right: 12px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.badge-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.badge-subtext {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin-left: 6px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.refreshments-badge {
+  background: var(--refreshments-gradient);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  margin: 20px auto;
+  /box-shadow: 0 4px 15px rgba(138,43,226,0.3);
+  border: 1px solid rgba(84, 20, 144, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  max-width: 90%;
+}
+
+.refreshments-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%);
+  transform: rotate(0deg);
+  transition: transform 0.5s ease;
+}
+
+.refreshments-badge:hover::before {
+  transform: rotate(180deg);
+}
+
+.refreshments-badge:hover, .refreshments-badge:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(141, 102, 178, 0.4);
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.badge-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge-icon {
+  font-size: 1.5rem;
+  margin-right: 12px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.badge-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.badge-subtext {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin-left: 6px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Footer Section */
+.invitation-footer {
+  background: var(--footer-bg);
+  padding: 12px;
+  border-top: 2px solid var(--purple);
+  margin-top: 15px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 20px 20px;
+}
+
+.invitation-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, 
+    transparent, 
+    rgba(138,43,226,0.3), 
+    transparent
+  );
+}
+
+.regards-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+  font-size: 18px;
+  margin-bottom: 12px;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  padding: 0 15px;
+}
+
+.regards-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, 
+    transparent, 
+    var(--purple), 
+    transparent
+  );
+}
+
+.staff-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.staff-details p {
+  margin: 0;
+  line-height: 1.1;
+  font-size: 11px;
+}
+
+.staff-details strong {
+  color: var(--purple);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: block;
+}
+
+.designation {
+  color: var(--text);
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-top: 2px !important;
+}
+
+.staff-separator {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(138,43,226,0.3),
+    transparent
+  );
+  flex-shrink: 0;
+  margin: 0 4px;
 }
 
 .certificate::after {
@@ -173,8 +888,15 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
   background: var(--border-gradient);
   z-index: -1;
   border-radius: 22px;
-  animation: borderRotate 3s linear infinite;
+  animation: borderRotate 6s linear infinite;
   background-size: 300% 300%;
+  opacity: 0.7;
+}
+
+@keyframes borderRotate {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
 @keyframes simplePop {
@@ -262,6 +984,42 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
 @keyframes fallConfetti{
   0%{transform:translateY(-20px) rotate(0deg);opacity:1;}
   100%{transform:translateY(250px) rotate(720deg);opacity:0;}
+}
+
+@keyframes burstOut {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes particleExplode {
+  0% {
+    transform-origin: center;
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--ty, -50px)) translateX(var(--tx, 50px)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Magic Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
 }
 
 /* Sparkle effect */
@@ -375,7 +1133,7 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
       <div class="cta-row">
         <button id="startQuizBtn" class="btn">Start Quiz</button>
       </div>
-      <div class="tiny-note">Interactive • Elegant • Unlock your invitation</div>
+      <div class="tiny-note">Graceful • Magical • Unlock the Mystery</div>
     </div>
     <div class="hero-right">
       <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="teacher illustration">
@@ -398,43 +1156,165 @@ main{display:flex;justify-content:center;align-items:center;min-height:100vh;pad
 
 <!-- Invitation Modal -->
 <div id="inviteOverlay" class="overlay">
+  <!-- 
+    To open this invitation programmatically use:
+    document.getElementById('inviteOverlay').classList.add('active')
+    
+    Replace logo paths in img tags with id="collegeLogo" and id="naacLogo"
+  -->
   <div class="certificate" id="certificate">
-    <div class="icon-top">
-      <img src="https://cdn-icons-png.flaticon.com/512/1034/1034402.png" alt="Graduation Cap" style="width: 60px; height: 60px; opacity: 0.8;">
-    </div>
-    <h1 style="color: #8A2BE2;">Teachers' Day</h1>
-    <h2>Special Invitation</h2>
-    <div class="divider"></div>
-    
-    <p>You are warmly invited to the</p>
-    <p style="font-size: 1.4em; color: #4169E1; margin: 15px 0;"><strong>Teachers' Day Celebration</strong></p>
-    
-    <p style="font-size: 1.1em; color: #666;">Organised by Department of Computer Engineering, PVGCOE</p>
-    
-    <div class="divider"></div>
-    
-    <div class="details-grid">
-      <div class="detail-item">
-        <strong>Date:</strong>
-        <span>4th September 2025</span>
+    <!-- Header with logos -->
+    <div class="college-header">
+      <img src="pvglogo.png" 
+           alt="College Logo" 
+           class="header-logo" 
+           id="collegeLogo"
+           style="width: 72px; height: 72px;">
+      <div class="header-text">
+        <h2 class="college-name">Pune Vidyarthi Griha's College of Engineering & S. S. Dhamankar Institute of Management, Nashik</h2>
+        <p class="college-affiliation">Approved by AICTE & DTE, Affiliated to Savitribai Phule Pune University, Pune</p>
       </div>
-      <div class="detail-item">
-        <strong>Time:</strong>
-        <span>1.30 PM onwards</span>
+      <img src="NAAC LOGO.png" 
+           alt="NAAC Logo" 
+           class="header-logo"
+           id="naacLogo" 
+           style="width: 64px; height: 64px;">
+    </div>
+
+    <!-- Main content -->
+    <div style="padding: 15px;">
+      <!-- Decorative Elements -->
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      
+      <!-- Floating books -->
+      <div class="floating-book">📚</div>
+      <div class="floating-book">📖</div>
+      <div class="floating-book">📓</div>
+      <div class="floating-book">📕</div>
+      
+      <!-- Confetti -->
+      <div class="confetti-piece"></div>
+      <div class="confetti-piece"></div>
+      <div class="confetti-piece"></div>
+      <div class="confetti-piece"></div>
+      <div class="confetti-piece"></div>
+      
+      <!-- Floating hearts -->
+      <div class="floating-heart">❤️</div>
+      <div class="floating-heart">💝</div>
+      <div class="floating-heart">💖</div>
+      
+      <!-- Party blast effects -->
+      <div class="party-blast left"></div>
+      <div class="party-blast right"></div>
+      
+      <h1 style="color: var(--purple); font-family: 'Great Vibes', cursive; font-size: 45px; margin-bottom: 8px; position: relative; z-index: 2;">
+        <span class="sparkle-wrapper left">✨</span>
+        Teacher's Day
+        <span class="sparkle-wrapper right">✨</span>
+      </h1>
+      <h2 style="color: var(--text); font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 15px; position: relative; z-index: 2;">
+        Special Invitation
+      </h2>
+      
+      <p style="font-size: clamp(1em, 1.8vw, 1.2em); margin: 15px 0;">You are warmly invited to the</p>
+      <p style="font-size: clamp(1.2em, 2vw, 1.5em); color: var(--purple); margin: 10px 0; font-family: 'Playfair Display', serif;">
+        <strong>Teacher's Day Celebration</strong>
+      </p>
+      <p style="font-size: clamp(1em, 1.6vw, 1.2em); color: var(--text); margin: 5px 0 20px; font-family: 'Playfair Display', serif; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+        Organized By Department of Computer Engineering
+      </p>
+
+      <!-- Info Chips -->
+      <div class="info-chips">
+        <div class="chip" tabindex="0" role="button">
+          <span class="chip-icon">📅</span>
+          <span class="chip-text">4 September 2025</span>
+        </div>
+        <div class="chip" tabindex="0" role="button">
+          <span class="chip-icon">🕥</span>
+          <span class="chip-text">1.30 PM Onwards</span>
+        </div>
+        <div class="chip" tabindex="0" role="button">
+          <span class="chip-icon">📍</span>
+          <span class="chip-text">Seminar Hall, New Building</span>
+        </div>
       </div>
-      <div class="detail-item">
-        <strong>Venue:</strong>
-        <span>Seminar Hall, New Building</span>
+
+      <!-- Refreshments Badge -->
+      <div class="refreshments-section">
+        <div class="refreshments-badge" tabindex="0" role="button">
+          <div class="badge-content">
+            <div class="badge-main">
+              <span class="badge-icon">🍔☕</span>
+              <span class="badge-text">Refreshment at PVG's Canteen</span>
+            </div>
+            <div class="badge-details">
+              <span class="badge-subtext">Time: 9:30 AM To 10:30 AM</span>
+              <span class="badge-sparkle">✨</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <div class="icon-bottom">
-      <img src="https://cdn-icons-png.flaticon.com/512/1034/1034424.png" alt="Books" style="width: 50px; height: 50px; opacity: 0.8;">
+
+    <!-- Footer -->
+    <div class="invitation-footer">
+      <h3 class="regards-title">Regards</h3>
+      <div class="staff-details">
+        <div style="display: inline-flex; align-items: center; gap: 8px;">
+          <div>
+            <p><strong>Prof. A.H. Joshi</strong></p>
+            <p class="designation">Staff Co-ordinator</p>
+          </div>
+          <span class="staff-separator"></span>
+          <div>
+            <p><strong>Prof. J.V. Borase</strong></p>
+            <p class="designation">Staff Co-ordinator</p>
+          </div>
+          <span class="staff-separator"></span>
+          <div>
+            <p><strong>Prof. J.Y. Kapadnis</strong></p>
+            <p class="designation">HOD</p>
+          </div>
+          <span class="staff-separator"></span>
+          <div>
+            <p><strong>Dr. M.V. Bhalerao</strong></p>
+            <p class="designation">Principal</p>
+          </div>
+          <span class="staff-separator"></span>
+          <div>
+            <p><strong>Shree S.N. Gunjal</strong></p>
+            <p class="designation">Secretary</p>
+          </div>
+        </div>
+      </div>
     </div>
-    
-    <button id="closeInvite" class="btn">Close</button>
+
+        <div style="background: rgba(255,255,255,0.8); padding: 10px 0; position: relative; z-index: 5;">
+      <button id="closeInvite" class="btn">Close</button>
+    </div>
+  </div>
   </div>
 </div>
+
+<!-- Background Music -->
+<div id="music-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 50px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px; backdrop-filter: blur(5px);">
+  <button id="toggleMusic" style="background: none; border: none; cursor: pointer; font-size: 24px; color: var(--purple); padding: 5px;" title="Toggle Music">🎵</button>
+  <input type="range" id="volumeSlider" min="0" max="100" value="20" style="width: 80px; accent-color: var(--purple);" title="Volume Control">
+  <span style="font-size: 18px; color: var(--purple);">🔊</span>
+</div>
+
+<audio id="bgMusic" loop autoplay preload="auto" style="display: none;">
+  <source src="https://www.chosic.com/wp-content/uploads/2023/07/calm-piano.mp3" type="audio/mp3">
+  <!-- Backup tracks in case the first one fails -->
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  Your browser does not support the audio element.
+</audio>
 
 <script>
 // Quiz logic
@@ -507,14 +1387,49 @@ function createCelebration(){
   const cert=document.getElementById('certificate');
   const colors=['#8A2BE2','#00FFFF','#FF69B4','#4169E1','#39FF14','#FF00FF'];
   
-  // Play celebration sound
-  playCelebrationSound();
+  // Create a magical burst effect
+  function createMagicalBurst() {
+    const burst = document.createElement('div');
+    burst.style.cssText = `
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at center, 
+        rgba(138,43,226,0.2) 0%, 
+        transparent 70%);
+      animation: burstOut 1s ease-out forwards;
+    `;
+    
+    cert.appendChild(burst);
+    setTimeout(() => burst.remove(), 1000);
+  }
+  
+  // Initial magical burst
+  createMagicalBurst();
+  
+  // Play celebration sound with fade effect
+  const sound = new Audio('https://assets.mixkit.co/active_storage/sfx/951/951-preview.mp3');
+  sound.volume = 0;
+  sound.play();
+  let vol = 0;
+  const fadeIn = setInterval(() => {
+    if (vol < 0.3) {
+      vol += 0.05;
+      sound.volume = vol;
+    } else {
+      clearInterval(fadeIn);
+    }
+  }, 100);
   
   // Clear previous celebrations
   const oldElements = cert.querySelectorAll('.balloon, .ribbon, .confetti, .sparkle');
   oldElements.forEach(el => el.remove());
   
-  // Balloons with popping effect
+  // Enhanced balloons with popping effect and particle explosion
   for(let i=0;i<10;i++){
     const b=document.createElement('div');
     b.className='balloon';
@@ -522,10 +1437,42 @@ function createCelebration(){
     b.style.top=(Math.random()*50)+'px';
     b.style.background=colors[Math.floor(Math.random()*colors.length)];
     b.style.animationDuration=(4+Math.random()*3)+'s';
+    b.style.transform = 'scale(0)';
+    b.style.opacity = '0';
+    b.style.transition = 'all 0.5s ease-out';
+    
+    // Delayed appearance for a more magical effect
+    setTimeout(() => {
+      b.style.transform = 'scale(1)';
+      b.style.opacity = '1';
+    }, i * 200);
+    
     b.onclick = function() {
+      // Create particle explosion
+      for(let j=0; j<12; j++) {
+        const particle = document.createElement('div');
+        particle.style.cssText = `
+          position: absolute;
+          left: ${this.offsetLeft}px;
+          top: ${this.offsetTop}px;
+          width: 8px;
+          height: 8px;
+          background: ${this.style.background};
+          border-radius: 50%;
+          pointer-events: none;
+          animation: particleExplode 1s ease-out forwards;
+          transform: rotate(${j * 30}deg);
+        `;
+        cert.appendChild(particle);
+        setTimeout(() => particle.remove(), 1000);
+      }
+      
       createSparkles(this.offsetLeft, this.offsetTop);
-      this.remove();
+      this.style.transform = 'scale(0)';
+      this.style.opacity = '0';
+      setTimeout(() => this.remove(), 500);
     };
+    
     cert.appendChild(b);
   }
   
@@ -626,6 +1573,75 @@ function createFullScreenBash(callback) {
     }
   }
 }
+
+// Background Music Controls
+const bgMusic = document.getElementById('bgMusic');
+const toggleMusic = document.getElementById('toggleMusic');
+const volumeSlider = document.getElementById('volumeSlider');
+let isMusicPlaying = false;
+
+// Initialize music settings
+bgMusic.volume = 0.2; // Start at 20% volume
+volumeSlider.value = 20;
+
+// Function to toggle music
+function toggleBackgroundMusic() {
+  if (!isMusicPlaying) {
+    playBackgroundMusic();
+  } else {
+    bgMusic.pause();
+    isMusicPlaying = false;
+    toggleMusic.innerHTML = '🔇';
+    toggleMusic.style.color = 'var(--text)';
+  }
+}
+
+// Function to play background music
+function playBackgroundMusic() {
+  bgMusic.play().then(() => {
+    isMusicPlaying = true;
+    toggleMusic.innerHTML = '🎵';
+    toggleMusic.style.color = 'var(--purple)';
+  }).catch(error => {
+    console.log("Autoplay prevented:", error);
+    // If autoplay is blocked, we'll try again when user interacts
+    enablePlayOnInteraction();
+  });
+}
+
+// Enable play on user interaction if autoplay fails
+function enablePlayOnInteraction() {
+  const playOnInteraction = () => {
+    playBackgroundMusic();
+    document.removeEventListener('click', playOnInteraction);
+    document.removeEventListener('touchstart', playOnInteraction);
+    document.removeEventListener('keydown', playOnInteraction);
+  };
+  
+  document.addEventListener('click', playOnInteraction);
+  document.addEventListener('touchstart', playOnInteraction);
+  document.addEventListener('keydown', playOnInteraction);
+}
+
+// Update volume
+volumeSlider.addEventListener('input', (e) => {
+  const volume = e.target.value / 100;
+  bgMusic.volume = volume;
+});
+
+// Toggle music on button click
+toggleMusic.addEventListener('click', toggleBackgroundMusic);
+
+// Try to play music automatically when page loads
+window.addEventListener('load', () => {
+  // Small delay to ensure everything is loaded
+  setTimeout(playBackgroundMusic, 1000);
+});
+
+// Also try to play when the document is ready
+document.addEventListener('DOMContentLoaded', () => {
+  playBackgroundMusic();
+});
 
 function createConfettiBurst() {
   const cert = document.getElementById('certificate');
